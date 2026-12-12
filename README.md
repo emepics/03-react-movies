@@ -9,10 +9,15 @@ React Form Actions validate the query. Axios cancels superseded requests. React 
 ## Setup
 
 1. Use Node.js 22.12+ and run `npm ci`.
-2. Set `VITE_TMDB_TOKEN` in an untracked `.env.local` to a TMDB API Read Access Token without the Bearer prefix. Vite embeds client variables in the browser bundle. Never use a private credential here.
-3. Run `npm run dev`. For Vercel, configure the same variable before building.
-4. Run `npm run lint`, `npm run build` and `npm run preview` to verify the project.
+2. Set `TMDB_TOKEN` on Vercel to a TMDB API Read Access Token without the Bearer prefix. For local testing use an untracked `.env.local`.
+3. Run `npx vercel dev` to serve both the UI and `/api/movies`. Plain Vite dev and preview only serve the frontend.
+4. Run `npm run lint` and `npm run build` to lint, type-check and build the UI.
+
+## Token handling
+
+This deployment differs from the course example. Instead of embedding `VITE_TMDB_TOKEN` in the client, the Vercel function adds the authorization header on the server. The public endpoint accepts only movie searches.
 
 ## Credits
 
 [Roman Havryliuk](https://github.com/emepics). This product uses the TMDB API but is not endorsed or certified by TMDB.
+
